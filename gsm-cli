@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Convenience launcher for the Git SSH Manager CLI.
+#
+# Picks the first available Python 3 from PATH (any Python 3.9+ works — no
+# Tkinter required, this is a pure-stdlib CLI).
+
+set -euo pipefail
+cd "$(dirname "$0")"
+
+PY="${PYTHON:-}"
+if [ -z "$PY" ]; then
+    if command -v python3 >/dev/null 2>&1; then
+        PY="python3"
+    elif command -v python >/dev/null 2>&1; then
+        PY="python"
+    else
+        echo "error: no python3 found on PATH" >&2
+        exit 1
+    fi
+fi
+
+exec "$PY" -m gsm "$@"

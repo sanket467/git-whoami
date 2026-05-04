@@ -1,0 +1,7 @@
+# Git SSH Manager has no third-party Python dependencies.
+# It uses only the Python standard library (tkinter, json, subprocess, pathlib).
+#
+# Requires:
+#   - Python 3.9+
+#   - tkinter (bundled with python.org installers and Homebrew's `python-tk`)
+#   - git and ssh on PATH
